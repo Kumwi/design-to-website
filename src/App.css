@@ -998,7 +998,7 @@
 
 @media (max-width: 650px) {
   .topbar {
-    min-height: 104px;
+    min-height: 110px;
     gap: 10px;
     padding: 12px 14px;
   }
@@ -1011,12 +1011,38 @@
 
   .menu {
     flex: 1;
-    gap: 2px 6px;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: center;
+    justify-items: center;
+    gap: 2px 0;
+  }
+
+  .menu button:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+  .menu button:nth-child(2) { grid-column: 3 / span 2; grid-row: 1; }
+  .menu button:nth-child(3) { grid-column: 5 / span 2; grid-row: 1; }
+  .menu button:nth-child(4) { grid-column: 2 / span 2; grid-row: 2; }
+  .menu button:nth-child(5) { grid-column: 4 / span 2; grid-row: 2; }
+
+  .menu button:last-child {
+    grid-column: 4 / span 2;
   }
 
   .menu button {
-    padding: 6px 4px;
-    font-size: clamp(10px, 2.8vw, 12px);
+    padding: 6px 2px;
+    font-size: clamp(9.5px, 2.8vw, 11px);
+  }
+
+  @media (max-width: 360px) {
+    .menu {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .menu button:nth-child(1) { grid-column: 1 / span 2; grid-row: 1; }
+    .menu button:nth-child(2) { grid-column: 3 / span 2; grid-row: 1; }
+    .menu button:nth-child(3) { grid-column: 1 / span 4; grid-row: 2; }
+    .menu button:nth-child(4) { grid-column: 1 / span 2; grid-row: 3; }
+    .menu button:nth-child(5) { grid-column: 3 / span 2; grid-row: 3; }
   }
 
   .hero {
