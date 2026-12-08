@@ -1089,6 +1089,14 @@
     padding: 26px 20px;
   }
 
+  .timeline-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .timeline-title {
+    display: none;
+  }
+
   .timeline-item h2 {
     font-size: clamp(26px, 7vw, 32px);
   }
@@ -1099,7 +1107,16 @@
   }
 
   .timeline-image {
-    height: clamp(320px, 105vw, 500px);
+    width: 100%;
+    height: auto;
+    aspect-ratio: 615 / 1106;
+  }
+
+  .timeline-image img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    object-position: center top;
   }
 
   .section-four {
